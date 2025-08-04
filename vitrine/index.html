@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitrine Fashion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Menu Superior -->
+    <nav class="main-menu">
+        <div class="menu-container">
+            <div class="logo">
+                <i class="fas fa-tshirt"></i>
+                <span>Vitrine Fashion</span>
+            </div>
+           
+            <div class="menu-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#"><i class="fas fa-shopping-cart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="content">
+        <h1 class="page-title">Produtos do vestuario</h1>
+        
+        <!-- Abas de Categorias -->
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="todos">Todos</button>
+            <button class="tab-btn" data-category="feminino">Feminino</button>
+            <button class="tab-btn" data-category="masculino">Masculino</button>
+            <button class="tab-btn" data-category="infantil">Infantil</button>
+            <button class="tab-btn" data-category="ofertas">Ofertas</button>
+        </div>
+        
+        <!-- Vitrine de Produtos -->
+        <div class="vitrine">
+            <!-- Produto Feminino -->
+            <div class="produto feminino">
+                <div class="product-badge">Novo</div>
+                <img src="https://tse1.mm.bing.net/th/id/OIP.OuuBSCU1Wu5xRskRrCOFZgHaJ4?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Vestido Floral">
+                <h2>Vestido Floral</h2>
+                <p class="price">R$ 89,90</p>
+                <button class="add-to-cart">Adicionar ao Carrinho</button>
+            </div>
+            
+            <!-- Produto Masculino -->
+            <div class="produto masculino">
+                <img src="https://http2.mlstatic.com/D_NQ_NP_628687-MLB76712655293_052024-O.webp" alt="Camisa Social">
+                <h2>Camisa Social</h2>
+                <p class="price">R$ 99,90</p>
+                <button class="add-to-cart">Adicionar ao Carrinho</button>
+            </div>
+            
+            <!-- Produto Infantil -->
+            <div class="produto infantil">
+                <div class="product-badge">-20%</div>
+                <img src="https://http2.mlstatic.com/D_NQ_NP_878553-MLB50784921106_072022-O.webp" alt="Conjunto Infantil">
+                <h2>Conjunto Infantil</h2>
+                <p class="price"><span class="old-price">R$ 89,90</span> R$ 69,90</p>
+                <button class="add-to-cart">Adicionar ao Carrinho</button>
+            </div>
+            
+            <!-- Produto Feminino -->
+            <div class="produto feminino ofertas">
+                <img src="https://io.convertiez.com.br/m/feiradamadrugada/shop/products/images/418556629/large/blusa-tule-com-manga-flare-e-babado-na-gola-com-renda-floral-bordada_90911.jpg" alt="Blusa de Seda">
+                <h2>Blusa de Seda Feminino</h2>
+                <p class="price">R$ 59,90</p>
+                <button class="add-to-cart">Adicionar ao Carrinho</button>
+            </div>
+            
+            <!-- Produto Masculino -->
+            <div class="produto masculino ofertas">
+                <img src="https://cf.shopee.com.br/file/e1a8beb3160b31e3b3f9cbc1a4baedc4" alt="Calça Jeans">
+                <h2>Calça Jeans</h2>
+                <p class="price">R$ 129,90</p>
+                <button class="add-to-cart">Adicionar ao Carrinho</button>
+            </div>
+            
+            <!-- Produto Infantil -->
+            <div class="produto infantil">
+                <img src="https://55564.cdn.simplo7.net/static/55564/sku/vestidos-tam-4-ao-16-jeito-de-menina-4-ao-16-vestido-infantil-azul-royal-com-laco-c-bolinhas-luxo-festas-1644101574150.jpg" alt="Vestido Infantil">
+                <h2>Vestido Infantil</h2>
+                <p class="price">R$ 79,90</p>
+                <button class="add-to-cart">Adicionar ao Carrinho</button>
+            </div>
+            
+            <!-- Produto Esgotado -->
+            <div class="produto feminino">
+                <div class="product-badge">Esgotado</div>
+                <img src="https://tse1.mm.bing.net/th/id/OIP.rApGlB71x15ozXl_2aJuWwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Blusa de Moletom">
+                <h2>Blusa de Moletom Feminino</h2>
+                <p class="price">R$ 59,90</p>
+                <button class="add-to-cart" disabled>Indisponível</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Filtro por categoria
+        document.querySelectorAll('.tab-btn, .menu-links a[data-category]').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Atualiza aba ativa
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                if (this.classList.contains('tab-btn')) {
+                    this.classList.add('active');
+                } else {
+                    const category = this.getAttribute('data-category');
+                    document.querySelector(`.tab-btn[data-category="${category}"]`).classList.add('active');
+                }
+                
+                // Filtra produtos
+                const category = this.getAttribute('data-category') || 
+                                this.parentElement.getAttribute('data-category');
+                
+                document.querySelectorAll('.produto').forEach(produto => {
+                    if (category === 'todos') {
+                        produto.style.display = 'block';
+                    } else if (produto.classList.contains(category)) {
+                        produto.style.display = 'block';
+                    } else {
+                        produto.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Mostrar todos os produtos inicialmente
+        document.querySelector('.tab-btn[data-category="todos"]').click();
+    </script>
+</body>
+</html>
